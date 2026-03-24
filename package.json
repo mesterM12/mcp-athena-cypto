@@ -1,0 +1,35 @@
+{
+  "name": "mcp-athena",
+  "version": "1.0.0",
+  "packageManager": "pnpm@10.27.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "pnpm run build:widget && tsc -p tsconfig.json",
+    "build:widget": "esbuild web/src/widget.tsx --bundle --format=esm --minify --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/widget.js --loader:.css=text",
+    "dev": "tsx watch src/http.ts",
+    "start": "node dist/http.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "express": "^5.2.1",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.5.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "esbuild": "^0.27.4",
+    "tsx": "^4.21.0",
+    "typescript": "^6.0.2"
+  }
+}
